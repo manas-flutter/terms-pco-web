@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy & Terms - Private PCO</title>
+    <meta name="description" content="Privacy Policy and Terms and Conditions for Private PCO Dating App. Understanding your rights and our commitment to safety.">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #F45C25;
+            --background: #221510;
+            --surface: #2B1C18;
+            --surface-high: #362621;
+            --text-primary: #F8DDD5;
+            --text-secondary: #E2BFB4;
+            --accent: #7C3218;
+            --glass: rgba(43, 28, 24, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background Elements */
+        .ambient-glow {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .glow-1 {
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(244, 92, 37, 0.15) 0%, rgba(244, 92, 37, 0) 70%);
+            border-radius: 50%;
+        }
+
+        .glow-2 {
+            position: absolute;
+            bottom: -10%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(124, 50, 24, 0.2) 0%, rgba(124, 50, 24, 0) 70%);
+            border-radius: 50%;
+        }
+
+        header {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(34, 21, 16, 1), rgba(34, 21, 16, 0));
+        }
+
+        .brand-name {
+            font-weight: 900;
+            font-size: 3.5rem;
+            letter-spacing: -2px;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            z-index: 100;
+            border-bottom: 1px solid rgba(244, 92, 37, 0.1);
+        }
+
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            margin-bottom: 6rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--primary);
+            padding-left: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 2.5rem 0 1rem;
+            color: var(--text-primary);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        ul {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .card {
+            background: var(--surface);
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(244, 92, 37, 0.1);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(244, 92, 37, 0.3);
+            transform: translateY(-5px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 1px solid rgba(244, 92, 37, 0.1);
+            color: var(--text-disabled);
+            font-size: 0.9rem;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .brand-name { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            nav { gap: 1rem; }
+            .card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow">
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+    </div>
+
+    <header>
+        <h1 class="brand-name">Private PCO</h1>
+        <p class="subtitle">Legal Transparency & Security</p>
+    </header>
+
+    <nav>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Service</a>
+        <a href="#contact">Contact Us</a>
+    </nav>
+
+    <div class="container">
+        <!-- Privacy Policy -->
+        <section id="privacy">
+            <h2>Privacy Policy</h2>
+            <div class="card">
+                <p>Welcome to <span class="highlight">Private PCO</span>. Your privacy is paramount to us. This policy describes how we collect, use, and handle your information when you use our dating platform.</p>
+
+                <h3>1. Information We Collect</h3>
+                <ul>
+                    <li><strong>Account Data:</strong> Phone number used for registration and verification.</li>
+                    <li><strong>Profile Information:</strong> Name, gender, age, interests, and photos you choose to upload.</li>
+                    <li><strong>Location Data:</strong> We use your GPS location (with permission) to suggest matches nearby.</li>
+                    <li><strong>Interactions:</strong> Chat logs, audio/video call history (meta-data), and "likes" or "sparks".</li>
+                </ul>
+
+                <h3>2. How We Use Your Information</h3>
+                <p>We use your data to provide our core services, including matching you with other users, facilitating communication via Zego Cloud, and ensuring a safe environment through Firebase Authentication.</p>
+
+                <h3>3. Data Sharing</h3>
+                <p>We do not sell your personal data. We share information only with service providers necessary for app functionality:</p>
+                <ul>
+                    <li><strong>Firebase:</strong> For authentication and secure data storage.</li>
+                    <li><strong>Zego Cloud:</strong> For real-time audio and video communication.</li>
+                    <li><strong>Google Analytics:</strong> To understand app performance and improve user experience.</li>
+                </ul>
+
+                <h3>4. Your Rights</h3>
+                <p>You have the right to access, correct, or delete your data at any time through the "Profile Settings" in the app. If you delete your account, all personal data is purged from our active databases.</p>
+            </div>
+        </section>
+
+        <!-- Terms and Conditions -->
+        <section id="terms">
+            <h2>Terms of Service</h2>
+            <div class="card">
+                <p>By using <span class="highlight">Private PCO</span>, you agree to abide by these terms. Please read them carefully.</p>
+
+                <h3>1. Eligibility</h3>
+                <p>You must be at least <span class="highlight">18 years old</span> to create an account and use Private PCO. By using the app, you represent and warrant that you meet this requirement.</p>
+
+                <h3>2. User Conduct</h3>
+                <p>Safety is our core value. You agree not to:</p>
+                <ul>
+                    <li>Post content that is illegal, offensive, or promotes hate speech.</li>
+                    <li>Harass or stalk other users.</li>
+                    <li>Create fake profiles or impersonate others.</li>
+                    <li>Use the platform for commercial solicitation or spam.</li>
+                </ul>
+
+                <h3>3. Content Ownership</h3>
+                <p>You own the content you post, but you grant Private PCO a non-exclusive, royalty-free license to display your photos and profile to other users on the platform to facilitate matching.</p>
+
+                <h3>4. Wallet & Payments</h3>
+                <p>Certain premium features may require credits from your in-app Wallet. All purchases are final and non-refundable unless required by law. Credits are non-transferable.</p>
+
+                <h3>5. Limitation of Liability</h3>
+                <p>Private PCO is provided "as is". We do not guarantee matches or the conduct of other users. We are not liable for any damages arising from your interactions with others on or off the platform.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Get in Touch</h2>
+            <div class="card">
+                <p>If you have any questions regarding these policies or your data, please contact our legal team.</p>
+                <p><span class="highlight">Email:</span> developer.manas.96@gmail.com</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Private PCO. All rights reserved. The First Spark.</p>
+    </footer>
+
+</body>
+</html>
