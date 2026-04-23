@@ -1,38 +1,273 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Private PCO - Find Your Spark</title>
+    <meta name="description" content="Private PCO is the premier dating experience for the modern urban pulse. Connect, chat, and find your first spark in a secure, high-end environment.">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #F45C25;
+            --background: #221510;
+            --surface: #2B1C18;
+            --text-primary: #F8DDD5;
+            --text-secondary: #E2BFB4;
+            --glass: rgba(43, 28, 24, 0.7);
+            --glass-border: rgba(244, 92, 37, 0.2);
+        }
 
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
 
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+        body {
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
 
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  <base href="$FLUTTER_BASE_HREF">
+        /* Ambient Background */
+        .ambient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.2;
+        }
+        .glow-1 { width: 600px; height: 600px; top: -200px; right: -200px; background: var(--primary); }
+        .glow-2 { width: 500px; height: 500px; bottom: -150px; left: -150px; background: #7C3218; }
 
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+        /* Navigation */
+        nav {
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(34, 21, 16, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--primary); }
 
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="dating_app">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            position: relative;
+            background: linear-gradient(to right, rgba(34, 21, 16, 1) 40%, rgba(34, 21, 16, 0.4)), 
+                        url('hero.png');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-content {
+            max-width: 600px;
+            animation: fadeInLeft 1s ease-out;
+        }
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+        .hero-content h1 span { color: var(--primary); }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+        }
+        .cta-group { display: flex; gap: 1rem; }
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(244, 92, 37, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(244, 92, 37, 0.4); }
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        .btn-outline:hover { background: var(--primary); color: white; }
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+        /* Features Section */
+        .features { padding: 8rem 10%; background: var(--background); }
+        .section-header { text-align: center; margin-bottom: 5rem; }
+        .section-header h2 { font-size: 3rem; font-weight: 900; margin-bottom: 1rem; }
+        .section-header p { color: var(--text-secondary); }
 
-  <title>dating_app</title>
-  <link rel="manifest" href="manifest.json">
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 32px;
+            border: 1px solid var(--glass-border);
+            transition: transform 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .feature-card h3 { font-size: 1.5rem; margin: 1.5rem 0 1rem; color: var(--primary); }
+        .feature-card p { color: var(--text-secondary); }
+        .icon { font-size: 2.5rem; }
+
+        /* Footer */
+        footer {
+            padding: 5rem 10% 2rem;
+            background: var(--surface);
+            border-top: 1px solid var(--glass-border);
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+        }
+        .footer-links h4 { margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-links a {
+            display: block;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--primary); }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            .hero { padding-top: 100px; text-align: center; background: var(--background); }
+            .cta-group { justify-content: center; flex-direction: column; }
+            .nav-links { display: none; }
+        }
+    </style>
 </head>
 <body>
-  <script src="flutter_bootstrap.js" async></script>
+
+    <div class="ambient">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <nav>
+        <div class="logo">Private PCO</div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="privacy_policy.html">Privacy</a>
+            <a href="privacy_policy.html#terms">Terms</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>The first <span>spark</span> of your journey.</h1>
+            <p>Experience dating in the urban pulse. Secure, high-end, and designed for meaningful connections.</p>
+            <div class="cta-group">
+                <a href="#" class="btn btn-primary">Download App</a>
+                <a href="#features" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="features">
+        <div class="section-header">
+            <h2>Experience Premium</h2>
+            <p>Why modern singles choose Private PCO</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="icon">✨</div>
+                <h3>The First Spark</h3>
+                <p>Our unique matching algorithm focuses on chemistry and shared urban interests.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📞</div>
+                <h3>Crystal Clear Calls</h3>
+                <p>Connect deeper with integrated high-definition audio and video calls powered by Zego.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">🛡️</div>
+                <h3>Private & Secure</h3>
+                <p>Verified profiles and end-to-end security ensure your journey remains private.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo" style="margin-bottom: 1rem;">Private PCO</div>
+                <p style="max-width: 300px; color: var(--text-secondary);">Igniting connections in the heart of the city.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="privacy_policy.html">Privacy Policy</a>
+                <a href="privacy_policy.html#terms">Terms of Service</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Support</a>
+                <a href="mailto:developer.manas.96@gmail.com">Contact</a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Private PCO. All rights reserved. Designed for the Urban Pulse.
+        </div>
+    </footer>
+
 </body>
 </html>
